@@ -27,3 +27,23 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+@media print {
+  header,
+  footer,
+  button[type="button"],
+  form {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  section {
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+    break-inside: avoid;
+  }
+}

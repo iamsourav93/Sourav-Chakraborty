@@ -1,6 +1,10 @@
-import { useEffect } from 'react';
-import { Download, ExternalLink, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Download, X, ZoomIn, ZoomOut } from 'lucide-react';
+import * as pdfjsLib from 'pdfjs-dist';
+import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { CV_PDF_PATH, type ProjectItem } from '../data/cvData';
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -111,6 +115,12 @@ interface CvPdfModalProps {
 }
 
 export function CvPdfModal({ open, onClose }: CvPdfModalProps) {
+  const [numPages, setNumPages] = useState<number>(0);
+  const [zoom, setZoom] = useState<number>(1.15);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [renderError, setRenderError] = useState<string | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
   useEffect(() => {
     if (!open) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -119,6 +129,85 @@ export function CvPdfModal({ open, onClose }: CvPdfModalProps) {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [open, onClose]);
+
+  useEffect(() => {
+    if (!open) return;
+    let cancelled = false;
+
+    async function renderPdf() {
+      setLoading(true);
+      setRenderError(null);
+
+      try {
+        const response = await fetch(CV_PDF_PATH);
+        if (!response.ok) {
+          throw new Error(`Failed to load CV PDF (${response.status})`);
+        }
+        const buffer = await response.arrayBuffer();
+        const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(buffer) });
+        const pdfDoc = await loadingTask.promise;
+
+        if (cancelled) return;
+        setNumPages(pdfDoc.numPages);
+
+        const container = containerRef.current;
+        if (!container) return;
+        container.innerHTML = '';
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
+          const page = await pdfDoc.getPage(pageNum);
+          if (cancelled) return;
+
+          const baseViewport = page.getViewport({ scale: zoom });
+          const renderViewport = page.getViewport({ scale: zoom * dpr });
+
+          const pageWrapper = document.createElement('div');
+          pageWrapper.className =
+            'bg-white shadow-md border border-slate-200 rounded-lg overflow-hidden mx-auto';
+          pageWrapper.style.width = `${Math.floor(baseViewport.width)}px`;
+
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.floor(renderViewport.width);
+          canvas.height = Math.floor(renderViewport.height);
+          canvas.style.width = `${Math.floor(baseViewport.width)}px`;
+          canvas.style.height = `${Math.floor(baseViewport.height)}px`;
+          canvas.className = 'block';
+
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+            await page.render({
+              canvasContext: ctx,
+              canvas,
+              viewport: renderViewport,
+            }).promise;
+          }
+
+          pageWrapper.appendChild(canvas);
+          container.appendChild(pageWrapper);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setRenderError(
+            err instanceof Error
+              ? err.message
+              : 'Unable to render the PDF preview in this browser.'
+          );
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    }
+
+    renderPdf();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [open, zoom]);
 
   if (!open) return null;
 
@@ -142,21 +231,34 @@ export function CvPdfModal({ open, onClose }: CvPdfModalProps) {
             >
               Sourav Chakraborty — Curriculum Vitae (PDF)
             </h3>
-            <p className="text-xs text-slate-300 truncate">
-              Original attached CV document
+            <p className="text-xs text-slate-300 truncate font-mono tabular-nums">
+              {numPages > 0 ? `${numPages} Pages · Original CV Document` : 'Original attached CV document'}
             </p>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
-            <a
-              href={CV_PDF_PATH}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-200 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg transition-colors whitespace-nowrap"
-            >
-              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Open Tab</span>
-            </a>
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="hidden sm:flex items-center gap-1 bg-slate-800 rounded-lg p-1 border border-slate-700">
+              <button
+                type="button"
+                onClick={() => setZoom((z) => Math.max(0.75, +(z - 0.15).toFixed(2)))}
+                aria-label="Zoom out"
+                className="p-1.5 text-slate-200 hover:text-white hover:bg-slate-700 rounded-md transition-colors"
+              >
+                <ZoomOut className="w-3.5 h-3.5" />
+              </button>
+              <span className="px-2 text-xs font-mono tabular-nums text-slate-200">
+                {Math.round(zoom * 100)}%
+              </span>
+              <button
+                type="button"
+                onClick={() => setZoom((z) => Math.min(1.9, +(z + 0.15).toFixed(2)))}
+                aria-label="Zoom in"
+                className="p-1.5 text-slate-200 hover:text-white hover:bg-slate-700 rounded-md transition-colors"
+              >
+                <ZoomIn className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
             <a
               href={CV_PDF_PATH}
               download="Sourav-Chakraborty-CV.pdf"
@@ -176,11 +278,33 @@ export function CvPdfModal({ open, onClose }: CvPdfModalProps) {
           </div>
         </div>
 
-        <div className="flex-1 bg-slate-100 relative">
-          <iframe
-            src={CV_PDF_PATH}
-            title="Sourav Chakraborty CV PDF Preview"
-            className="w-full h-full border-0"
+        <div className="flex-1 bg-slate-100 overflow-auto p-4 sm:p-6">
+          {loading && (
+            <div className="py-16 text-center text-sm text-slate-600">
+              Rendering CV preview...
+            </div>
+          )}
+
+          {renderError && (
+            <div className="max-w-md mx-auto my-12 bg-white border border-slate-200 rounded-xl p-6 text-center space-y-4">
+              <p className="text-sm font-semibold text-slate-900">
+                Could not display inline PDF preview
+              </p>
+              <p className="text-xs text-slate-600">{renderError}</p>
+              <a
+                href={CV_PDF_PATH}
+                download="Sourav-Chakraborty-CV.pdf"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors"
+              >
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Download PDF Directly</span>
+              </a>
+            </div>
+          )}
+
+          <div
+            ref={containerRef}
+            className={`space-y-6 ${loading || renderError ? 'hidden' : 'block'}`}
           />
         </div>
       </div>

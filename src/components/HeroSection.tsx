@@ -1,14 +1,10 @@
 import { useState } from 'react';
-import { ArrowRight, Check, Copy, FileText, Mail, MapPin } from 'lucide-react';
+import { ArrowRight, Check, Copy, Mail, MapPin } from 'lucide-react';
 import { heroMetrics, PHOTO_PATH, profileInfo } from '../data/cvData';
-
-interface HeroSectionProps {
-  onOpenCvModal: () => void;
-}
 
 type BlueprintTab = 'scope' | 'stack' | 'dossier';
 
-export function HeroSection({ onOpenCvModal }: HeroSectionProps) {
+export function HeroSection() {
   const [activeTab, setActiveTab] = useState<BlueprintTab>('scope');
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [photoError, setPhotoError] = useState(false);
@@ -31,14 +27,6 @@ export function HeroSection({ onOpenCvModal }: HeroSectionProps) {
           {/* Left Column: Typographic Hierarchy */}
           <div className="lg:col-span-7 flex flex-col justify-between py-2">
             <div>
-              <p className="text-xs sm:text-sm font-medium text-slate-600 mb-4 flex flex-wrap items-center gap-2">
-                <span className="text-blue-700 font-semibold">{profileInfo.role}</span>
-                <span aria-hidden="true">·</span>
-                <span>{profileInfo.location}</span>
-                <span aria-hidden="true">·</span>
-                <span>ASA Bangladesh</span>
-              </p>
-
               <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-slate-900 leading-[1.08] text-balance max-w-2xl">
                 Engineering software reliability from requirement analysis to production release.
               </h1>
@@ -56,15 +44,6 @@ export function HeroSection({ onOpenCvModal }: HeroSectionProps) {
                 <span>Get in Touch</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
-
-              <button
-                type="button"
-                onClick={onOpenCvModal}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-800 hover:text-blue-700 underline-offset-4 hover:underline transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 rounded-md"
-              >
-                <FileText className="w-4 h-4" aria-hidden="true" />
-                <span>Inspect Original CV PDF</span>
-              </button>
             </div>
           </div>
 
@@ -259,9 +238,19 @@ export function HeroSection({ onOpenCvModal }: HeroSectionProps) {
                 </div>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-                <span>Current Role: ASA Bangladesh</span>
-                <span className="font-mono tabular-nums text-slate-300">11/2023 – Present</span>
+              <div className="mt-5 pt-4 border-t border-slate-800 space-y-1.5 text-xs">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-slate-400">Current Role</span>
+                  <span className="text-slate-200 font-medium text-right">
+                    {profileInfo.role}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-slate-400">Organization</span>
+                  <span className="font-mono tabular-nums text-slate-300 text-right">
+                    ASA Bangladesh · 11/2023 – Present
+                  </span>
+                </div>
               </div>
             </div>
           </div>

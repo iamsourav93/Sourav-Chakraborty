@@ -64,6 +64,44 @@ export const heroMetrics: HeroMetric[] = [
   },
 ];
 
+export interface QaLifecycleStage {
+  step: string;
+  title: string;
+  summary: string;
+  artifacts: string[];
+}
+
+export const qaLifecycleStages: QaLifecycleStage[] = [
+  {
+    step: '01',
+    title: 'Requirement & Risk Analysis',
+    summary:
+      'Analyze BRS and SRS documentation, participate in Agile sprint planning, and prioritize risk-based test coverage before build execution.',
+    artifacts: ['BRS & SRS Review', 'Requirement Traceability', 'Risk-Based Strategy'],
+  },
+  {
+    step: '02',
+    title: 'Test Architecture & Data Prep',
+    summary:
+      'Author structured test plans, scenarios, and test cases while preparing SQL test data and database validation scripts.',
+    artifacts: ['Test Plans & Cases', 'SQL Data Extraction', 'Test Data Generation'],
+  },
+  {
+    step: '03',
+    title: 'Multi-Layer Test Execution',
+    summary:
+      'Execute manual and automated suites across web, mobile, API, load, security, cross-browser, and end-to-end UAT workflows.',
+    artifacts: ['Postman & Appium', 'K6, JMeter & BlazeMeter', 'Functional, UAT & E2E'],
+  },
+  {
+    step: '04',
+    title: 'Defect Triage & Release Sign-Off',
+    summary:
+      'Document reproducible defects in Jira or Bugzilla, investigate root causes with engineers, and deliver test summary reports and user manuals.',
+    artifacts: ['Jira & Bugzilla Triage', 'Test Summary Reports', 'Training & Rollout'],
+  },
+];
+
 export type ResponsibilityTag = 'testing' | 'automation-api-db' | 'delivery-process';
 
 export interface ExperienceItem {
@@ -73,7 +111,9 @@ export interface ExperienceItem {
   companyNote?: string;
   location: string;
   period: string;
+  durationLabel: string;
   current?: boolean;
+  systemsScope: string[];
   bullets: {
     text: string;
     category: ResponsibilityTag;
@@ -88,7 +128,15 @@ export const experiences: ExperienceItem[] = [
     company: 'ASA Bangladesh',
     location: 'Dhaka, Bangladesh',
     period: '11/2023 – Present',
+    durationLabel: '3+ Years',
     current: true,
+    systemsScope: [
+      'AMAR ASA',
+      'ASA Analytics',
+      'ASA Connect',
+      'PMIS (Web)',
+      'ASA Micro-Finance',
+    ],
     bullets: [
       {
         text: 'Analyze business requirements and prepare test plans, test cases, and test scenarios.',
@@ -147,6 +195,13 @@ export const experiences: ExperienceItem[] = [
     companyNote: 'A concern of US Bangla Group',
     location: 'Dhaka, Bangladesh',
     period: '01/2023 – 10/2023',
+    durationLabel: '10 Months',
+    systemsScope: [
+      'ChatGPT (App)',
+      'DhakaMail.Com',
+      'Digital Business Card',
+      'Airlines Ticketing',
+    ],
     bullets: [
       {
         text: 'Reviewed software documentation and product requirements analysis.',
@@ -189,6 +244,8 @@ export const experiences: ExperienceItem[] = [
     companyNote: 'A concern of Southtech Group',
     location: 'Dhaka, Bangladesh',
     period: '01/2020 – 12/2022',
+    durationLabel: '3 Years',
+    systemsScope: ['ICT & e-Governance (CAAB)', 'Retail Management System'],
     bullets: [
       {
         text: 'Wrote test cases, created test data and test plans, and ensured testing coverage.',

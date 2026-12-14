@@ -7,11 +7,11 @@ export function EducationSection() {
   );
 
   return (
-    <section id="education" className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
+    <section id="education" className="py-16 sm:py-20 bg-white border-b border-slate-200">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="pb-8 border-b border-slate-200">
           <p className="text-xs font-mono text-blue-700 font-medium">
-            04. Credentials
+            05. Credentials
           </p>
           <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
             Education & Certifications
@@ -28,7 +28,7 @@ export function EducationSection() {
               {certifications.map((item) => (
                 <div
                   key={item.title}
-                  className="bg-white border border-slate-200 rounded-xl p-5"
+                  className="bg-slate-50/70 border border-slate-200 rounded-xl p-5"
                 >
                   <div className="flex items-center justify-between gap-3 text-xs text-slate-500">
                     <span className="font-semibold text-blue-700">
@@ -55,7 +55,7 @@ export function EducationSection() {
               {academics.map((item) => (
                 <div
                   key={item.title}
-                  className="bg-white border border-slate-200 rounded-xl p-5"
+                  className="bg-slate-50/70 border border-slate-200 rounded-xl p-5"
                 >
                   <div className="flex items-center justify-between gap-3 text-xs text-slate-500">
                     <span className="font-mono font-semibold text-slate-800 tabular-nums">

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { ContactAndReferencesSection } from './components/ContactAndReferencesSection';
 import { EducationSection } from './components/EducationSection';
 import { ExperienceSection } from './components/ExperienceSection';
@@ -7,6 +8,7 @@ import { HeroSection } from './components/HeroSection';
 import { CvPdfModal, ProjectModal } from './components/Modals';
 import { Navbar } from './components/Navbar';
 import { ProjectsSection } from './components/ProjectsSection';
+import { QaLifecycleSection } from './components/QaLifecycleSection';
 import { SkillsSection } from './components/SkillsSection';
 import { type ProjectItem } from './data/cvData';
 
@@ -15,29 +17,32 @@ export function App() {
   const [cvModalOpen, setCvModalOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-      <Navbar />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+        <Navbar onOpenCvModal={() => setCvModalOpen(true)} />
 
-      <main className="flex-1">
-        <HeroSection onOpenCvModal={() => setCvModalOpen(true)} />
-        <ExperienceSection />
-        <ProjectsSection onSelectProject={setSelectedProject} />
-        <SkillsSection />
-        <EducationSection />
-        <ContactAndReferencesSection onOpenCvModal={() => setCvModalOpen(true)} />
-      </main>
+        <main className="flex-1">
+          <HeroSection />
+          <QaLifecycleSection />
+          <ExperienceSection />
+          <ProjectsSection onSelectProject={setSelectedProject} />
+          <SkillsSection />
+          <EducationSection />
+          <ContactAndReferencesSection />
+        </main>
 
-      <Footer />
+        <Footer />
 
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
-      <CvPdfModal
-        open={cvModalOpen}
-        onClose={() => setCvModalOpen(false)}
-      />
-    </div>
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+        <CvPdfModal
+          open={cvModalOpen}
+          onClose={() => setCvModalOpen(false)}
+        />
+      </div>
+    </MotionConfig>
   );
 }
 
