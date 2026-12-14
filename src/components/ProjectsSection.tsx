@@ -31,17 +31,20 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
     filter === 'all' ? projects : projects.filter((p) => p.category === filter);
 
   return (
-    <section id="projects" className="py-16 sm:py-20 bg-white border-b border-slate-200">
+    <section
+      id="projects"
+      className="py-16 sm:py-20 bg-white dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800 transition-colors"
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-slate-200">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-slate-200 dark:border-slate-800">
           <div>
-            <p className="text-xs font-mono text-blue-700 font-medium">
+            <p className="text-xs font-mono text-[var(--accent)] font-medium">
               03. Selected Work
             </p>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
               Key Projects Delivered
             </h2>
-            <p className="mt-2 text-sm text-slate-600 max-w-2xl">
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
               Production mobile applications, online portals, micro-finance platforms, and public-sector systems tested and supported across 7+ years. Select any card to view its full QA scope.
             </p>
           </div>
@@ -49,7 +52,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
           <div
             role="group"
             aria-label="Filter projects by category"
-            className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg border border-slate-200 self-start lg:self-auto"
+            className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 self-start lg:self-auto"
           >
             {filterTabs.map((tab) => (
               <button
@@ -58,8 +61,8 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 onClick={() => setFilter(tab.id)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                   filter === tab.id
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
                 {tab.label}
@@ -78,46 +81,48 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 key={project.id}
                 type="button"
                 onClick={() => onSelectProject(project)}
-                className={`group text-left bg-slate-50/70 hover:bg-white border border-slate-200 hover:border-blue-700 rounded-xl p-6 flex flex-col justify-between transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 ${
-                  isHighlightedSpan ? 'lg:col-span-2 bg-white' : ''
+                className={`card-elevated group text-left bg-slate-50/80 dark:bg-slate-900 hover:bg-white dark:hover:bg-slate-800/80 border border-slate-200 dark:border-slate-800 hover:border-[var(--accent)] hover:shadow-md dark:hover:shadow-black/30 rounded-xl p-6 flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+                  isHighlightedSpan ? 'lg:col-span-2 bg-white dark:bg-slate-900' : ''
                 }`}
               >
                 <div>
                   {/* Quiet 1-line unboxed metadata */}
-                  <div className="flex items-center justify-between gap-3 text-xs text-slate-500">
+                  <div className="flex items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
                     <div className="flex items-center gap-2 min-w-0 truncate">
-                      <span className="font-mono tabular-nums text-slate-400">
+                      <span className="font-mono tabular-nums text-slate-400 dark:text-slate-500">
                         {displayIndex}
                       </span>
                       <span aria-hidden="true">/</span>
-                      <span className="font-mono tabular-nums text-blue-700 font-medium">
+                      <span className="font-mono tabular-nums text-[var(--accent)] font-medium">
                         {project.period}
                       </span>
                       <span aria-hidden="true">·</span>
                       <span className="truncate">{project.platformTag}</span>
                     </div>
                     <ArrowUpRight
-                      className="w-4 h-4 text-slate-400 group-hover:text-blue-700 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"
+                      className="w-4 h-4 text-slate-400 dark:text-slate-500 group-hover:text-[var(--accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"
                       aria-hidden="true"
                     />
                   </div>
 
-                  <h3 className="mt-3 font-display text-lg sm:text-xl font-bold text-slate-900 tracking-tight group-hover:text-blue-700 transition-colors">
+                  <h3 className="mt-3 font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight group-hover:text-[var(--accent)] transition-colors">
                     {project.name}
                   </h3>
 
-                  <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                  <p className="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                     {project.summary}
                   </p>
 
-                  <p className="mt-3 text-xs font-mono text-slate-500 truncate">
+                  <p className="mt-3 text-xs font-mono text-slate-500 dark:text-slate-400 truncate">
                     {project.qaScope.slice(0, 2).join(' · ')}
                   </p>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-slate-200/80 flex items-center justify-between gap-4 text-xs text-slate-500">
-                  <span className="font-semibold text-slate-800">{project.organization}</span>
-                  <span className="font-mono text-slate-500">
+                <div className="mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+                  <span className="font-semibold text-slate-800 dark:text-slate-200">
+                    {project.organization}
+                  </span>
+                  <span className="font-mono text-slate-500 dark:text-slate-400">
                     {project.ongoing ? 'Active Engagement' : 'Completed'}
                   </span>
                 </div>

@@ -11,15 +11,21 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { QaLifecycleSection } from './components/QaLifecycleSection';
 import { SkillsSection } from './components/SkillsSection';
 import { type ProjectItem } from './data/cvData';
+import { useTheme } from './hooks/useTheme';
 
 export function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [cvModalOpen, setCvModalOpen] = useState(false);
+  const { mode, toggleMode } = useTheme();
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-        <Navbar onOpenCvModal={() => setCvModalOpen(true)} />
+      <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
+        <Navbar
+          onOpenCvModal={() => setCvModalOpen(true)}
+          mode={mode}
+          onToggleMode={toggleMode}
+        />
 
         <main className="flex-1">
           <HeroSection />

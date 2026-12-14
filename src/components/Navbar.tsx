@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Download, FileText, Menu, X } from 'lucide-react';
+import { Download, FileText, Menu, Moon, Sun, X } from 'lucide-react';
 import { CV_PDF_PATH } from '../data/cvData';
+import { type ThemeMode } from '../hooks/useTheme';
 
 const navLinks = [
   { id: 'methodology', label: 'Process', href: '#methodology' },
@@ -12,9 +13,11 @@ const navLinks = [
 
 interface NavbarProps {
   onOpenCvModal: () => void;
+  mode: ThemeMode;
+  onToggleMode: () => void;
 }
 
-export function Navbar({ onOpenCvModal }: NavbarProps) {
+export function Navbar({ onOpenCvModal, mode, onToggleMode }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>('');
 
@@ -42,12 +45,12 @@ export function Navbar({ onOpenCvModal }: NavbarProps) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 bg-slate-50/95 backdrop-blur-sm border-b border-slate-200">
+    <header className="sticky top-0 z-40 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-end md:justify-between gap-4 lg:gap-8">
         {/* Primary Navigation Links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600"
+          className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300"
         >
           {navLinks.map((link) => {
             const isActive = activeId === link.id;
@@ -55,10 +58,10 @@ export function Navbar({ onOpenCvModal }: NavbarProps) {
               <a
                 key={link.href}
                 href={link.href}
-                className={`py-1 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 rounded-sm border-b-2 ${
+                className={`py-1 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-sm border-b-2 ${
                   isActive
-                    ? 'text-slate-900 border-blue-700 font-semibold'
-                    : 'border-transparent hover:text-slate-900 hover:border-slate-300'
+                    ? 'text-slate-900 dark:text-white border-[var(--accent)] font-semibold'
+                    : 'border-transparent hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
                 {link.label}
@@ -67,12 +70,12 @@ export function Navbar({ onOpenCvModal }: NavbarProps) {
           })}
         </nav>
 
-        {/* Zone 3: Resume Actions + Mobile Menu Trigger */}
+        {/* Resume Actions + Mobile Menu Trigger */}
         <div className="flex items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onOpenCvModal}
-            className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-800 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
+            className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
           >
             <FileText className="w-3.5 h-3.5" aria-hidden="true" />
             <span>View PDF Resume</span>
@@ -81,7 +84,7 @@ export function Navbar({ onOpenCvModal }: NavbarProps) {
           <a
             href={CV_PDF_PATH}
             download="Sourav-Chakraborty-CV.pdf"
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#0F1E33] hover:bg-blue-700 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
+            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[var(--panel-bg)] dark:bg-[var(--accent-strong)] hover:bg-[var(--accent-hover)] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Download CV</span>
@@ -89,10 +92,29 @@ export function Navbar({ onOpenCvModal }: NavbarProps) {
 
           <button
             type="button"
+            onClick={onToggleMode}
+            aria-label={`Switch to ${mode === 'light' ? 'dark' : 'light'} mode`}
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
+          >
+            {mode === 'light' ? (
+              <>
+                <Moon className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Dark</span>
+              </>
+            ) : (
+              <>
+                <Sun className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Light</span>
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 bg-white text-slate-800 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -101,7 +123,7 @@ export function Navbar({ onOpenCvModal }: NavbarProps) {
 
       {/* Collapsible Mobile Navigation */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-slate-200 bg-white px-4 py-4">
+        <div className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-4">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {navLinks.map((link) => (
               <a
@@ -110,8 +132,8 @@ export function Navbar({ onOpenCvModal }: NavbarProps) {
                 onClick={() => setMobileOpen(false)}
                 className={`px-3 py-2.5 text-sm font-medium rounded-md whitespace-nowrap ${
                   activeId === link.id
-                    ? 'bg-slate-100 text-blue-700 font-semibold'
-                    : 'text-slate-700 hover:text-slate-900 hover:bg-slate-50'
+                    ? 'bg-slate-100 dark:bg-slate-800 text-[var(--accent)] font-semibold'
+                    : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/60'
                 }`}
               >
                 {link.label}
@@ -124,7 +146,7 @@ export function Navbar({ onOpenCvModal }: NavbarProps) {
                   setMobileOpen(false);
                   onOpenCvModal();
                 }}
-                className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg whitespace-nowrap"
               >
                 <FileText className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>View PDF Resume</span>
@@ -133,7 +155,7 @@ export function Navbar({ onOpenCvModal }: NavbarProps) {
                 href={CV_PDF_PATH}
                 download="Sourav-Chakraborty-CV.pdf"
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-semibold text-white bg-[#0F1E33] rounded-lg whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-semibold text-white bg-[var(--panel-bg)] dark:bg-[var(--accent-strong)] rounded-lg whitespace-nowrap"
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Download CV</span>

@@ -7,13 +7,16 @@ export function EducationSection() {
   );
 
   return (
-    <section id="education" className="py-16 sm:py-20 bg-white border-b border-slate-200">
+    <section
+      id="education"
+      className="py-16 sm:py-20 bg-white dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800 transition-colors"
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="pb-8 border-b border-slate-200">
-          <p className="text-xs font-mono text-blue-700 font-medium">
+        <div className="pb-8 border-b border-slate-200 dark:border-slate-800">
+          <p className="text-xs font-mono text-[var(--accent)] font-medium">
             05. Credentials
           </p>
-          <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+          <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
             Education & Certifications
           </h2>
         </div>
@@ -21,26 +24,30 @@ export function EducationSection() {
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
           {/* Certifications & Training */}
           <div>
-            <h3 className="font-display text-lg font-bold text-slate-900 tracking-tight mb-4">
+            <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white tracking-tight mb-4">
               Certifications & Specialized Training
             </h3>
             <div className="space-y-4">
               {certifications.map((item) => (
                 <div
                   key={item.title}
-                  className="bg-slate-50/70 border border-slate-200 rounded-xl p-5"
+                  className="card-elevated bg-slate-50/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 hover:border-[var(--accent)]"
                 >
-                  <div className="flex items-center justify-between gap-3 text-xs text-slate-500">
-                    <span className="font-semibold text-blue-700">
+                  <div className="flex items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+                    <span className="font-semibold text-[var(--accent)]">
                       {item.credentialLabel}
                     </span>
                     <span className="font-mono tabular-nums">{item.period}</span>
                   </div>
-                  <h4 className="mt-2 font-display text-base font-bold text-slate-900">
+                  <h4 className="mt-2 font-display text-base font-bold text-slate-900 dark:text-white">
                     {item.title}
                   </h4>
-                  <p className="mt-1 text-sm text-slate-700">{item.institution}</p>
-                  <p className="mt-1.5 text-xs text-slate-500">{item.location}</p>
+                  <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">
+                    {item.institution}
+                  </p>
+                  <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+                    {item.location}
+                  </p>
                 </div>
               ))}
             </div>
@@ -48,26 +55,30 @@ export function EducationSection() {
 
           {/* Academic Education */}
           <div>
-            <h3 className="font-display text-lg font-bold text-slate-900 tracking-tight mb-4">
+            <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white tracking-tight mb-4">
               Academic Degrees
             </h3>
             <div className="space-y-4">
               {academics.map((item) => (
                 <div
                   key={item.title}
-                  className="bg-slate-50/70 border border-slate-200 rounded-xl p-5"
+                  className="card-elevated bg-slate-50/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 hover:border-[var(--accent)]"
                 >
-                  <div className="flex items-center justify-between gap-3 text-xs text-slate-500">
-                    <span className="font-mono font-semibold text-slate-800 tabular-nums">
+                  <div className="flex items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+                    <span className="font-mono font-semibold text-slate-800 dark:text-slate-200 tabular-nums">
                       {item.score}
                     </span>
                     <span className="font-mono tabular-nums">{item.period}</span>
                   </div>
-                  <h4 className="mt-2 font-display text-base font-bold text-slate-900">
+                  <h4 className="mt-2 font-display text-base font-bold text-slate-900 dark:text-white">
                     {item.title}
                   </h4>
-                  <p className="mt-1 text-sm text-slate-700">{item.institution}</p>
-                  <p className="mt-1.5 text-xs text-slate-500">{item.location}</p>
+                  <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">
+                    {item.institution}
+                  </p>
+                  <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+                    {item.location}
+                  </p>
                 </div>
               ))}
             </div>

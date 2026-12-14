@@ -2,7 +2,7 @@ import { CV_PDF_PATH, profileInfo } from '../data/cvData';
 
 export function Footer() {
   return (
-    <footer className="bg-[#0F1E33] text-slate-300 py-10 border-t border-slate-800">
+    <footer className="bg-[var(--panel-bg)] text-slate-300 py-10 border-t border-[var(--panel-border)] transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div>
           <p className="font-display text-base font-bold text-white">
@@ -31,7 +31,7 @@ export function Footer() {
           <a
             href={CV_PDF_PATH}
             download="Sourav-Chakraborty-CV.pdf"
-            className="text-amber-400 hover:text-amber-300 font-medium transition-colors"
+            className="text-[var(--panel-highlight)] hover:opacity-85 font-medium transition-opacity"
           >
             Download CV (PDF)
           </a>
