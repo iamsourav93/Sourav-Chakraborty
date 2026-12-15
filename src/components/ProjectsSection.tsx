@@ -75,7 +75,6 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredProjects.map((project, index) => {
             const isHighlightedSpan = filter === 'all' && index === 4;
-            const displayIndex = String(index + 1).padStart(2, '0');
             return (
               <button
                 key={project.id}
@@ -89,10 +88,6 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   {/* Quiet 1-line unboxed metadata */}
                   <div className="flex items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
                     <div className="flex items-center gap-2 min-w-0 truncate">
-                      <span className="font-mono tabular-nums text-slate-400 dark:text-slate-500">
-                        {displayIndex}
-                      </span>
-                      <span aria-hidden="true">/</span>
                       <span className="font-mono tabular-nums text-[var(--accent)] font-medium">
                         {project.period}
                       </span>

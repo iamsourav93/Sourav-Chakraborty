@@ -22,20 +22,20 @@ export function EducationSection() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
-          {/* Certifications & Training */}
+          {/* Academic Education */}
           <div>
             <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white tracking-tight mb-4">
-              Certifications & Specialized Training
+              Academic Degrees
             </h3>
             <div className="space-y-4">
-              {certifications.map((item) => (
+              {academics.map((item) => (
                 <div
                   key={item.title}
                   className="card-elevated bg-slate-50/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 hover:border-[var(--accent)]"
                 >
                   <div className="flex items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-                    <span className="font-semibold text-[var(--accent)]">
-                      {item.credentialLabel}
+                    <span className="font-mono font-semibold text-slate-800 dark:text-slate-200 tabular-nums">
+                      {item.score}
                     </span>
                     <span className="font-mono tabular-nums">{item.period}</span>
                   </div>
@@ -53,20 +53,20 @@ export function EducationSection() {
             </div>
           </div>
 
-          {/* Academic Education */}
+          {/* Certifications & Training */}
           <div>
             <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white tracking-tight mb-4">
-              Academic Degrees
+              Certifications & Specialized Training
             </h3>
             <div className="space-y-4">
-              {academics.map((item) => (
+              {certifications.map((item) => (
                 <div
                   key={item.title}
                   className="card-elevated bg-slate-50/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 hover:border-[var(--accent)]"
                 >
                   <div className="flex items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-                    <span className="font-mono font-semibold text-slate-800 dark:text-slate-200 tabular-nums">
-                      {item.score}
+                    <span className="font-semibold text-[var(--accent)]">
+                      {item.credentialLabel}
                     </span>
                     <span className="font-mono tabular-nums">{item.period}</span>
                   </div>

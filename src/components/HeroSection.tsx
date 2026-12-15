@@ -24,31 +24,7 @@ export function HeroSection() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Two-Column Hero Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          {/* Left Column: Typographic Hierarchy */}
-          <div className="lg:col-span-7 flex flex-col justify-between py-2">
-            <div>
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-slate-900 dark:text-white leading-[1.08] text-balance max-w-2xl">
-                Engineering software reliability from requirement analysis to production release.
-              </h1>
-
-              <p className="mt-6 text-[15px] sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-                {profileInfo.summary}
-              </p>
-            </div>
-
-            {/* Primary CTA */}
-            <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center">
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[var(--accent-strong)] hover:bg-[var(--accent-hover)] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 shadow-sm"
-              >
-                <span>Get in Touch</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          {/* Right Column: Architectural QA Dossier Panel */}
+          {/* Left Column: Architectural QA Dossier Panel */}
           <div className="lg:col-span-5 flex">
             <div className="w-full rounded-xl bg-[var(--panel-bg)] text-slate-100 p-6 sm:p-7 flex flex-col justify-between border border-[var(--panel-border)] shadow-lg shadow-slate-950/10 dark:shadow-black/40 transition-colors">
               <div>
@@ -253,6 +229,30 @@ export function HeroSection() {
                   </span>
                 </div>
               </div>
+            </div>
+          </div>
+
+          {/* Right Column: Typographic Hierarchy */}
+          <div className="lg:col-span-7 flex flex-col justify-between py-2">
+            <div>
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-slate-900 dark:text-white leading-[1.08] text-balance max-w-2xl">
+                Engineering software reliability from requirement analysis to production release.
+              </h1>
+
+              <p className="mt-6 text-[15px] sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                {profileInfo.summary}
+              </p>
+            </div>
+
+            {/* Primary CTA */}
+            <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center">
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[var(--accent-strong)] hover:bg-[var(--accent-hover)] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 shadow-sm"
+              >
+                <span>Get in Touch</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>
