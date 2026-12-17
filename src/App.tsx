@@ -20,7 +20,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
+      <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-[#080912] text-slate-900 dark:text-slate-100 transition-colors">
         <Navbar
           onOpenCvModal={() => setCvModalOpen(true)}
           mode={mode}

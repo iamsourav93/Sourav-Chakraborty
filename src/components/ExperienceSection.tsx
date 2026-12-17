@@ -16,10 +16,10 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 transition-colors"
+      className="py-16 sm:py-20 bg-slate-50 dark:bg-[#080912] border-b border-slate-200 dark:border-white/[0.07] transition-colors"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-slate-200 dark:border-slate-800">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-slate-200 dark:border-white/[0.07]">
           <div>
             <p className="text-xs font-mono text-[var(--accent)] font-medium">
               02. Career Timeline
@@ -32,16 +32,16 @@ export function ExperienceSection() {
           <div
             role="group"
             aria-label="Filter experience responsibilities"
-            className="flex flex-wrap items-center gap-1 p-1 bg-slate-200/70 dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 self-start lg:self-auto"
+            className="flex flex-wrap items-center gap-1 p-1 bg-slate-200/70 dark:bg-[#101220] rounded-xl border border-slate-200 dark:border-white/[0.08] self-start lg:self-auto"
           >
             {focusOptions.map((option) => (
               <button
                 key={option.id}
                 type="button"
                 onClick={() => setFocus(option.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   focus === option.id
-                    ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
+                    ? 'bg-[var(--accent-strong)] text-white font-semibold shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
@@ -61,7 +61,7 @@ export function ExperienceSection() {
             return (
               <article
                 key={exp.id}
-                className="card-elevated bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 hover:border-slate-300 dark:hover:border-slate-700"
+                className="card-elevated bg-white dark:bg-[#101220] border border-slate-200 dark:border-white/[0.08] rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 hover:border-[var(--accent-strong)]/60"
               >
                 {/* Left Column: Organization, Period & Systems Scope */}
                 <div className="lg:col-span-4 flex flex-col justify-between">
@@ -94,7 +94,7 @@ export function ExperienceSection() {
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                  <div className="mt-6 pt-4 border-t border-slate-100 dark:border-white/[0.07] space-y-3">
                     <div>
                       <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                         Key Systems Covered
@@ -118,7 +118,7 @@ export function ExperienceSection() {
                 </div>
 
                 {/* Right Column: Responsibilities */}
-                <div className="lg:col-span-8 pt-6 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-slate-800">
+                <div className="lg:col-span-8 pt-6 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-white/[0.07]">
                   <p className="text-xs font-mono text-slate-400 dark:text-slate-500 mb-4 tabular-nums">
                     Showing {visibleBullets.length} of {exp.bullets.length} responsibilities
                   </p>
@@ -131,7 +131,7 @@ export function ExperienceSection() {
                         >
                           <span
                             aria-hidden="true"
-                            className="mt-2 w-1.5 h-1.5 rounded-xs bg-[var(--accent)] shrink-0"
+                            className="mt-2 w-1.5 h-1.5 rounded-xs bg-[var(--accent-strong)] shrink-0"
                           />
                           <span>{item.text}</span>
                         </li>

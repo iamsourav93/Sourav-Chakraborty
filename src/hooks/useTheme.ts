@@ -2,13 +2,13 @@ import { useEffect, useState } from 'react';
 
 export type ThemeMode = 'light' | 'dark';
 
-const MODE_KEY = 'sc_portfolio_mode';
+const MODE_KEY = 'sc_portfolio_theme_v2';
 
 export function useTheme() {
   const [mode, setMode] = useState<ThemeMode>(() => {
-    if (typeof window === 'undefined') return 'light';
+    if (typeof window === 'undefined') return 'dark';
     const saved = window.localStorage.getItem(MODE_KEY);
-    return saved === 'dark' ? 'dark' : 'light';
+    return saved === 'light' ? 'light' : 'dark';
   });
 
   useEffect(() => {

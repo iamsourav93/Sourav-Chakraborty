@@ -1,5 +1,5 @@
 export const CV_PDF_PATH = '/assets/aistudio/Sourav-Chakraborty-CV-Modern_c88350e4.pdf';
-export const PHOTO_PATH = '/assets/sourav-photo.jpg';
+export const PHOTO_PATH = '/assets/aistudio/Image_bad7f609.png';
 
 export interface ProfileInfo {
   name: string;

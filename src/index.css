@@ -7,27 +7,27 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Light & Dark Editorial Theme Tokens */
+/* Light & Dark Midnight Obsidian + Electric Indigo Theme Tokens */
 :root {
-  --accent: #1d4ed8;
-  --accent-strong: #1d4ed8;
-  --accent-hover: #1e40af;
-  --panel-bg: #0f1e33;
-  --panel-surface: #0a1526;
-  --panel-border: #1e293b;
-  --panel-highlight: #fbbf24;
-  --grid-line: rgba(15, 30, 51, 0.045);
+  --accent: #4f46e5;
+  --accent-strong: #6366f1;
+  --accent-hover: #4f46e5;
+  --panel-bg: #101220;
+  --panel-surface: #171a2e;
+  --panel-border: rgba(255, 255, 255, 0.09);
+  --panel-highlight: #818cf8;
+  --grid-line: rgba(99, 102, 241, 0.06);
 }
 
 .dark {
-  --accent: #60a5fa;
-  --accent-strong: #2563eb;
-  --accent-hover: #3b82f6;
-  --panel-bg: #0d1729;
-  --panel-surface: #08101e;
-  --panel-border: #1e293b;
-  --panel-highlight: #fbbf24;
-  --grid-line: rgba(148, 163, 184, 0.06);
+  --accent: #818cf8;
+  --accent-strong: #6366f1;
+  --accent-hover: #4f46e5;
+  --panel-bg: #101220;
+  --panel-surface: #171a2e;
+  --panel-border: rgba(255, 255, 255, 0.09);
+  --panel-highlight: #818cf8;
+  --grid-line: rgba(255, 255, 255, 0.035);
 }
 
 @layer base {
@@ -41,12 +41,11 @@
   }
 }
 
-/* Subtle Architectural Hero Grid */
+/* Subtle Dot / Architectural Grid */
 .hero-blueprint-bg {
   background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 36px 36px;
+    radial-gradient(var(--grid-line) 1.25px, transparent 1.25px);
+  background-size: 26px 26px;
 }
 
 /* Smooth Settling Card Lift */
@@ -85,7 +84,7 @@
 
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #09090b !important;
   }
 
   section {

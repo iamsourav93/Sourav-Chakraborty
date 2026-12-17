@@ -45,9 +45,9 @@ export function Navbar({ onOpenCvModal, mode, onToggleMode }: NavbarProps) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-end md:justify-between gap-4 lg:gap-8">
-        {/* Primary Navigation Links */}
+    <header className="sticky top-0 z-40 bg-white/90 dark:bg-[#080912]/90 backdrop-blur-md border-b border-slate-200 dark:border-white/[0.07] transition-colors">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-end md:justify-between gap-4 lg:gap-8">
+        {/* Clean Single-Line Navigation Links */}
         <nav
           aria-label="Primary navigation"
           className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300"
@@ -58,54 +58,55 @@ export function Navbar({ onOpenCvModal, mode, onToggleMode }: NavbarProps) {
               <a
                 key={link.href}
                 href={link.href}
-                className={`py-1 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-sm border-b-2 ${
+                className={`relative py-1.5 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-strong)] rounded-sm ${
                   isActive
-                    ? 'text-slate-900 dark:text-white border-[var(--accent)] font-semibold'
-                    : 'border-transparent hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700'
+                    ? 'text-[var(--accent)] font-semibold'
+                    : 'hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {link.label}
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-1/2 -translate-x-1/2 -bottom-0.5 w-4 h-0.5 rounded-full bg-[var(--accent-strong)]"
+                  />
+                )}
               </a>
             );
           })}
         </nav>
 
-        {/* Resume Actions + Mobile Menu Trigger */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        {/* Zone 3: Resume Actions + Theme Toggle */}
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onOpenCvModal}
-            className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-[#101220] border border-slate-200 dark:border-white/10 hover:border-[var(--accent-strong)] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-strong)] cursor-pointer"
           >
-            <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>View PDF Resume</span>
+            <FileText className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
+            <span>View PDF</span>
           </button>
 
           <a
             href={CV_PDF_PATH}
             download="Sourav-Chakraborty-CV.pdf"
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[var(--panel-bg)] dark:bg-[var(--accent-strong)] hover:bg-[var(--accent-hover)] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[var(--accent-strong)] hover:bg-[var(--accent-hover)] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-strong)] shadow-sm shadow-indigo-500/20"
           >
-            <Download className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Download CV</span>
+            <Download className="w-3.5 h-3.5" aria-hidden="true" />
           </a>
 
           <button
             type="button"
             onClick={onToggleMode}
             aria-label={`Switch to ${mode === 'light' ? 'dark' : 'light'} mode`}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
+            className="inline-flex items-center justify-center w-9 h-9 text-slate-700 dark:text-slate-200 bg-white dark:bg-[#101220] border border-slate-200 dark:border-white/10 hover:border-[var(--accent-strong)] rounded-lg transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-strong)] cursor-pointer"
+            title={mode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
           >
             {mode === 'light' ? (
-              <>
-                <Moon className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Dark</span>
-              </>
+              <Moon className="w-4 h-4" aria-hidden="true" />
             ) : (
-              <>
-                <Sun className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Light</span>
-              </>
+              <Sun className="w-4 h-4 text-[#818cf8]" aria-hidden="true" />
             )}
           </button>
 
@@ -114,26 +115,26 @@ export function Navbar({ onOpenCvModal, mode, onToggleMode }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#101220] text-slate-800 dark:text-slate-100 hover:border-[var(--accent-strong)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-strong)]"
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
       {/* Collapsible Mobile Navigation */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-4">
+        <div className="md:hidden border-t border-slate-200 dark:border-white/10 bg-white dark:bg-[#0d0f1a] px-4 py-4">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className={`px-3 py-2.5 text-sm font-medium rounded-md whitespace-nowrap ${
+                className={`px-3 py-2.5 text-sm font-medium rounded-lg whitespace-nowrap ${
                   activeId === link.id
-                    ? 'bg-slate-100 dark:bg-slate-800 text-[var(--accent)] font-semibold'
-                    : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                    ? 'bg-[var(--accent-strong)] text-white font-semibold'
+                    : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5'
                 }`}
               >
                 {link.label}
@@ -146,16 +147,16 @@ export function Navbar({ onOpenCvModal, mode, onToggleMode }: NavbarProps) {
                   setMobileOpen(false);
                   onOpenCvModal();
                 }}
-                className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-[#101220] border border-slate-200 dark:border-white/10 rounded-lg whitespace-nowrap"
               >
-                <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>View PDF Resume</span>
+                <FileText className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
+                <span>View PDF</span>
               </button>
               <a
                 href={CV_PDF_PATH}
                 download="Sourav-Chakraborty-CV.pdf"
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-semibold text-white bg-[var(--panel-bg)] dark:bg-[var(--accent-strong)] rounded-lg whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-semibold text-white bg-[var(--accent-strong)] hover:bg-[var(--accent-hover)] rounded-lg whitespace-nowrap"
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Download CV</span>

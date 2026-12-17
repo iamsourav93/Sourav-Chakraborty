@@ -49,10 +49,10 @@ export function ContactAndReferencesSection() {
   return (
     <section
       id="contact"
-      className="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 transition-colors"
+      className="py-16 sm:py-20 bg-slate-50 dark:bg-[#080912] transition-colors"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="pb-8 border-b border-slate-200 dark:border-slate-800">
+        <div className="pb-8 border-b border-slate-200 dark:border-white/[0.07]">
           <p className="text-xs font-mono text-[var(--accent)] font-medium">
             06. References & Contact
           </p>
@@ -64,7 +64,7 @@ export function ContactAndReferencesSection() {
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Left: Direct Message Composer */}
           <div className="lg:col-span-7">
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 sm:p-8">
+            <div className="bg-white dark:bg-[#101220] border border-slate-200 dark:border-white/[0.08] rounded-2xl p-6 sm:p-8">
               <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white">
                 Send a Direct Inquiry
               </h3>
@@ -84,7 +84,7 @@ export function ContactAndReferencesSection() {
                       value={senderName}
                       onChange={(e) => setSenderName(e.target.value)}
                       placeholder="e.g., Hiring Manager"
-                      className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:border-[var(--accent)]"
+                      className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-[#15182b] border border-slate-300 dark:border-white/10 rounded-lg text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-[#171a2e] focus:outline-none focus:ring-2 focus:ring-[var(--accent-strong)] focus:border-[var(--accent-strong)]"
                     />
                   </div>
                   <div>
@@ -100,7 +100,7 @@ export function ContactAndReferencesSection() {
                       value={senderEmail}
                       onChange={(e) => setSenderEmail(e.target.value)}
                       placeholder="name@company.com"
-                      className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:border-[var(--accent)]"
+                      className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-[#15182b] border border-slate-300 dark:border-white/10 rounded-lg text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-[#171a2e] focus:outline-none focus:ring-2 focus:ring-[var(--accent-strong)] focus:border-[var(--accent-strong)]"
                     />
                   </div>
                 </div>
@@ -118,7 +118,7 @@ export function ContactAndReferencesSection() {
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     placeholder="Software Quality Assurance Opportunity"
-                    className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:border-[var(--accent)]"
+                    className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-[#15182b] border border-slate-300 dark:border-white/10 rounded-lg text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-[#171a2e] focus:outline-none focus:ring-2 focus:ring-[var(--accent-strong)] focus:border-[var(--accent-strong)]"
                   />
                 </div>
 
@@ -135,7 +135,7 @@ export function ContactAndReferencesSection() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share role details, project scope, or interview availability..."
-                    className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:border-[var(--accent)] resize-y"
+                    className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-[#15182b] border border-slate-300 dark:border-white/10 rounded-lg text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-[#171a2e] focus:outline-none focus:ring-2 focus:ring-[var(--accent-strong)] focus:border-[var(--accent-strong)] resize-y"
                   />
                 </div>
 
@@ -161,7 +161,7 @@ export function ContactAndReferencesSection() {
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[var(--accent-strong)] hover:bg-[var(--accent-hover)] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[var(--accent-strong)] hover:bg-[var(--accent-hover)] rounded-xl transition-colors whitespace-nowrap shrink-0 shadow-lg shadow-indigo-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-strong)] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#101220] cursor-pointer"
                   >
                     <Send className="w-4 h-4" aria-hidden="true" />
                     <span>Open in Email Client</span>
@@ -173,11 +173,11 @@ export function ContactAndReferencesSection() {
 
           {/* Right: Professional References */}
           <div className="lg:col-span-5">
-            <div className="border border-slate-200 dark:border-slate-800 rounded-xl p-6 bg-white dark:bg-slate-900">
+            <div className="border border-slate-200 dark:border-white/[0.08] rounded-2xl p-6 bg-white dark:bg-[#101220]">
               <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
                 Professional References
               </h3>
-              <div className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
+              <div className="mt-4 divide-y divide-slate-100 dark:divide-white/[0.07]">
                 {references.map((ref) => (
                   <div key={ref.email} className="py-3.5 first:pt-0 last:pb-0">
                     <p className="text-sm font-bold text-slate-900 dark:text-white">
@@ -197,7 +197,7 @@ export function ContactAndReferencesSection() {
                       <button
                         type="button"
                         onClick={() => handleCopy(ref.email, ref.email)}
-                        className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
+                        className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer"
                         aria-label={`Copy email for ${ref.name}`}
                       >
                         {copiedTarget === ref.email ? (
